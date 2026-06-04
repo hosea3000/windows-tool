@@ -24,23 +24,8 @@ reg add "HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v FlightSettingsMax
 
 进入 **设置 → Windows 更新**，点击"恢复更新"即可，或手动将暂停天数调回默认值。
 
-## 方式二：手动配置（更彻底）
+## 方式二：手动配置
 
-如果希望更彻底地禁用 Windows 更新服务，可通过以下四种方式配合实现：
+本这个脚本安全绿色，如果不想安装也可以手动配置：
 
 👉 [查看完整图文教程](https://github.com/hosea3000/windows-tool/blob/main/close-windows-update/tutorial.md)
-
-| 步骤 | 方法 | 操作 |
-|------|------|------|
-| 一 | 禁用 Windows Update 服务 | `services.msc` → 停止并禁用 Windows Update，恢复选项全部设为"无操作" |
-| 二 | 组策略禁用自动更新 | `gpedit.msc` → 计算机配置 → 管理模板 → Windows 组件 → Windows 更新 → 设为"已禁用" |
-| 三 | 禁用任务计划 | `taskschd.msc` → WindowsUpdate 目录下的任务全部禁用 |
-| 四 | 注册表修改 | `regedit` → 修改 UsoSvc 的 Start 值为 4，FailureActions 中的恢复行为改为 00 |
-
-> **注意**：方式二修改较为深入，恢复更新时需反向操作以上四个步骤。适合对系统配置较熟悉的用户。
-
-## 兼容性
-
-- Windows 10 / Windows 11
-- 方式一需管理员权限运行
-- 方式二中的组策略（步骤二）在 Windows 家庭版中不可用，其余步骤不受影响
